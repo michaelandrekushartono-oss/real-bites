@@ -107,10 +107,21 @@ h1, h2, h3, .brand, .menu-name, .menu-price {
 /* Hero Section */
 .hero-section {
     background-color: var(--dark-steel);
+    background-image: linear-gradient(rgba(30, 32, 34, 0.84), rgba(30, 32, 34, 0.90)), url("../assets/images/asset1.png");
+    background-size: cover;
+    background-position: center;
     color: var(--white);
     padding: 4.5rem 0 5rem;
     text-align: center;
     border-bottom: 6px solid var(--brand-maroon);
+}
+
+.hero-lead {
+    max-width: 650px;
+    margin: 1rem auto 0;
+    font-size: 0.98rem;
+    color: var(--white);
+    line-height: 1.65;
 }
 
 .hero-tag {
@@ -205,25 +216,73 @@ h1, h2, h3, .brand, .menu-name, .menu-price {
 
 /* Section Tentang */
 .about-section {
-    padding: 3.5rem 0 2.5rem;
-    text-align: center;
+    padding: 3.5rem 0 3rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: center;
+}
+
+.about-media {
+    background-color: var(--dark-steel);
+    border: 4px solid var(--brand-maroon);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.about-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: cover;
+}
+
+.about-media figcaption {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--bg-paper);
+    background-color: var(--dark-steel);
+    border-top: 2px solid var(--accent-orange);
+}
+
+.section-kicker {
+    color: var(--accent-orange);
+    font-family: "Rubik", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
 }
 
 .about-section h2,
 .menu-header h2,
 .location-section h2 {
     color: var(--brand-maroon);
-    font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+    font-size: clamp(1.55rem, 4.2vw, 2.1rem);
     font-weight: 800;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
     margin-bottom: 1rem;
 }
 
-.about-section p {
-    max-width: 660px;
-    margin: 0 auto;
-    font-size: 1.02rem;
+.about-text p + p {
+    margin-top: 0.85rem;
+}
+
+.about-text p {
+    font-size: 0.98rem;
     color: var(--text-navy);
+}
+
+@media (min-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2.25rem;
+    }
 }
 
 /* Section Katalog Menu (Gaya Cetakan Menu Real Bites) */
@@ -448,5 +507,204 @@ h1, h2, h3, .brand, .menu-name, .menu-price {
         grid-template-columns: repeat(2, 1fr);
         column-gap: 2.5rem;
         row-gap: 1.1rem;
+    }
+}
+
+
+
+/* Section Karakter Rasa (Dua Kuah) */
+.flavor-section {
+    background-color: var(--dark-steel);
+    color: var(--white);
+    padding: 3.5rem 0;
+    border-top: 4px solid var(--accent-orange);
+    border-bottom: 4px solid var(--brand-maroon);
+}
+
+.section-heading-center {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.flavor-section .section-heading-center h2 {
+    color: var(--bg-paper);
+    font-size: clamp(1.55rem, 4.2vw, 2.1rem);
+    font-weight: 800;
+}
+
+.kuah-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.kuah-card {
+    background-color: var(--bg-paper);
+    color: var(--text-navy);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border-left: 8px solid var(--brand-maroon);
+}
+
+.kuah-card.kuah-jawa {
+    border-left-color: var(--accent-orange);
+}
+
+.kuah-badge {
+    display: inline-block;
+    font-family: "Rubik", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+    background-color: var(--brand-maroon);
+    color: var(--bg-paper);
+}
+
+.kuah-card.kuah-jawa .kuah-badge {
+    background-color: var(--accent-orange);
+    color: var(--dark-steel);
+}
+
+.kuah-card h3 {
+    color: var(--brand-maroon);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+}
+
+.kuah-card p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.kuah-footnote {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background-color: rgba(244, 234, 213, 0.08);
+    border: 1px solid var(--dark-steel-border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--bg-paper);
+    line-height: 1.6;
+}
+
+/* Section Cara Menikmati (3 Langkah & 7 Varian) */
+.steps-section {
+    padding: 3.5rem 0 2rem;
+}
+
+.steps-section .section-heading-center h2 {
+    color: var(--brand-maroon);
+    font-size: clamp(1.55rem, 4.2vw, 2.1rem);
+    font-weight: 800;
+}
+
+.steps-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+.step-card {
+    background-color: var(--bg-paper-dark);
+    border: 2px solid var(--brand-maroon);
+    border-radius: 8px;
+    padding: 1.35rem;
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: var(--brand-maroon);
+    color: var(--bg-paper);
+    font-family: "Rubik", sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+}
+
+.step-card h3 {
+    color: var(--brand-maroon);
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 0.45rem;
+}
+
+.step-card p {
+    font-size: 0.93rem;
+    color: var(--text-navy);
+}
+
+.variants-wrapper {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.variants-label {
+    font-family: "Rubik", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brand-maroon);
+    margin-bottom: 0.85rem;
+}
+
+.variants-pills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.variants-pills li {
+    background-color: var(--white);
+    color: var(--text-navy);
+    border: 1.5px solid var(--brand-maroon);
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-family: "Rubik", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.brand-closing {
+    margin-top: 2.25rem;
+    padding: 1.5rem;
+    background-color: var(--dark-steel);
+    color: var(--bg-paper);
+    border-left: 6px solid var(--accent-orange);
+    border-radius: 8px;
+}
+
+.brand-closing h3 {
+    color: var(--accent-orange);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.brand-closing p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .kuah-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
     }
 }
